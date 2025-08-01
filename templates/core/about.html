@@ -1,0 +1,741 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}OKK UI - About{% endblock %}
+
+{% block content %}
+<main class="content-wrapper about-page">
+    <div class="container">
+        <!-- Card pertama: Apa itu OKK UI - Redesigned -->
+        <div class="card info-card enhanced-card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 col-md-7">
+                        <div class="content-section">
+                            <h2 class="section-title">Apa itu OKK UI</h2>
+                            <div class="title-underline"></div>
+                            <p class="section-description">
+                                OKK UI atau Orientasi Kehidupan Kampus Universitas Indonesia merupakan kegiatan pengenalan dan pembinaan kehidupan kampus kepada mahasiswa baru Universitas Indonesia. OKK merupakan awal terciptanya kebersamaan antar seluruh mahasiswa untuk dapat saling mengenal dan memperkenalkan arah kontribusi yang terdapat di Universitas Indonesia.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-5">
+                        <div class="logo-section">
+                            <div class="logo-container">
+                                <img src="{% static 'images/makara-logo.png' %}" alt="Makara UI Logo" class="makara-logo">
+                                <div class="logo-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Button Section dengan Grid Layout -->
+        <div class="row button-section">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="square-card icon-card action-card">
+                    <div class="card-body">
+                        <div class="icon music-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h5 class="card-title">Lirik Lagu</h5>
+                        <p class="card-text">Lihat lirik lagu Genderang UI</p>
+                        <a href="{% url 'core:lirik_lagu' %}" class="btn btn-primary action-btn">
+                            <i class="fas fa-music me-2"></i>Lihat Lirik
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="square-card icon-card action-card">
+                    <div class="card-body">
+                        <div class="icon chart-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5 class="card-title">Pantau Bikun</h5>
+                        <p class="card-text">Pantau Bikun secara real-time</p>
+                        <a href="https://bikun.ui.ac.id/" target="_blank" class="btn btn-primary action-btn success-btn">
+                            <i class="fas fa-external-link-alt me-2"></i>Pantau Bikun
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="square-card icon-card action-card">
+                    <div class="card-body">
+                        <div class="icon guidebook-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h5 class="card-title">OKK Guidebook</h5>
+                        <p class="card-text">Akses Guidebook OKK UI</p>
+                        <a href="" target="_blank" class="btn btn-primary action-btn info-btn">
+                            <i class="fas fa-book-open me-2"></i> Guidebook OKK UI
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card kedua: FAQ - Enhanced Design -->
+        <div class="card faq-card enhanced-faq-card mb-5">
+            <div class="faq-header">
+                <div class="faq-header-content">
+                    <div class="faq-icon-wrapper">
+                        <div class="faq-main-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="faq-icon-bg"></div>
+                    </div>
+                    <div class="faq-title-section">
+                        <h2 class="section-title">Frequently Asked Questions</h2>
+                        <p class="faq-subtitle">Temukan jawaban untuk pertanyaan yang sering diajukan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Items -->
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            <div class="faq-icon-container">
+                                <i class="fas fa-calendar-alt faq-icon"></i>
+                            </div>
+                            <span class="faq-text">Kapan OKK UI dilaksanakan?</span>
+                            <div class="chevron-container">
+                                <i class="fas fa-chevron-down chevron-icon"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="collapseOne" class="collapse faq-answer">
+                        <div class="faq-content">
+                            <p>OKK UI dilaksanakan pada awal tahun akademik baru, biasanya pada bulan Agustus atau September, sebelum perkuliahan dimulai.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <div class="faq-icon-container">
+                                <i class="fas fa-exclamation-triangle faq-icon warning-icon"></i>
+                            </div>
+                            <span class="faq-text">Apakah kegiatan OKK UI wajib diikuti?</span>
+                            <div class="chevron-container">
+                                <i class="fas fa-chevron-down chevron-icon"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="collapseTwo" class="collapse faq-answer">
+                        <div class="faq-content">
+                            <p>Ya, OKK UI merupakan kegiatan wajib bagi seluruh mahasiswa baru Universitas Indonesia sebagai bagian dari proses pengenalan kehidupan kampus.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <div class="faq-icon-container">
+                                <i class="fas fa-users faq-icon success-icon"></i>
+                            </div>
+                            <span class="faq-text">Bagaimana cara mengetahui kelompok OKK saya?</span>
+                            <div class="chevron-container">
+                                <i class="fas fa-chevron-down chevron-icon"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="collapseThree" class="collapse faq-answer">
+                        <div class="faq-content">
+                            <p>Informasi mengenai kelompok OKK akan diumumkan melalui website OKK UI atau dapat dicek melalui fitur "Cari Kelompok" pada website ini.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <div class="faq-icon-container">
+                                <i class="fas fa-clipboard-list faq-icon info-icon"></i>
+                            </div>
+                            <span class="faq-text">Apa yang perlu dipersiapkan untuk mengikuti OKK UI?</span>
+                            <div class="chevron-container">
+                                <i class="fas fa-chevron-down chevron-icon"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="collapseFour" class="collapse faq-answer">
+                        <div class="faq-content">
+                            <p>Mahasiswa baru perlu mempersiapkan kelengkapan sesuai dengan panduan yang disampaikan melalui email atau website OKK UI, termasuk jadwal, dress code, dan perlengkapan yang diperlukan.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <button class="faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                            <div class="faq-icon-container">
+                                <i class="fas fa-phone faq-icon danger-icon"></i>
+                            </div>
+                            <span class="faq-text">Siapa yang dapat saya hubungi jika ada pertanyaan tentang OKK?</span>
+                            <div class="chevron-container">
+                                <i class="fas fa-chevron-down chevron-icon"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="collapseFive" class="collapse faq-answer">
+                        <div class="faq-content">
+                            <p>Anda dapat menghubungi panitia OKK melalui email di okk@ui.ac.id atau melalui media sosial resmi OKK UI untuk pertanyaan lebih lanjut mengenai kegiatan OKK UI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Script untuk FAQ accordion -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize all FAQ buttons
+        const faqButtons = document.querySelectorAll('.faq-btn');
+        
+        faqButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.getAttribute('data-bs-target');
+                const collapseElement = document.querySelector(target);
+                const chevron = this.querySelector('.chevron-icon');
+                
+                // Toggle the collapse manually if Bootstrap isn't working
+                if (collapseElement.classList.contains('show')) {
+                    collapseElement.classList.remove('show');
+                    chevron.style.transform = 'rotate(0deg)';
+                    this.classList.add('collapsed');
+                    this.setAttribute('aria-expanded', 'false');
+                } else {
+                    collapseElement.classList.add('show');
+                    chevron.style.transform = 'rotate(180deg)';
+                    this.classList.remove('collapsed');
+                    this.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // Handle Bootstrap collapse events if available
+        const collapseElements = document.querySelectorAll('.collapse');
+        collapseElements.forEach(collapse => {
+            collapse.addEventListener('show.bs.collapse', function() {
+                const button = document.querySelector(`[data-bs-target="#${this.id}"]`);
+                if (button) {
+                    const chevron = button.querySelector('.chevron-icon');
+                    if (chevron) chevron.style.transform = 'rotate(180deg)';
+                    button.setAttribute('aria-expanded', 'true');
+                    button.classList.remove('collapsed');
+                }
+            });
+            
+            collapse.addEventListener('hide.bs.collapse', function() {
+                const button = document.querySelector(`[data-bs-target="#${this.id}"]`);
+                if (button) {
+                    const chevron = button.querySelector('.chevron-icon');
+                    if (chevron) chevron.style.transform = 'rotate(0deg)';
+                    button.setAttribute('aria-expanded', 'false');
+                    button.classList.add('collapsed');
+                }
+            });
+        });
+    });
+</script>
+
+<!-- Enhanced CSS dengan Makara Logo dan Design Improvements -->
+<style>
+    /* Enhanced Info Card Styling */
+    .enhanced-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .enhanced-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #007bff, #0056b3, #007bff);
+        background-size: 200% 100%;
+        animation: gradientShift 3s ease-in-out infinite;
+    }
+    
+    @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    
+    .enhanced-card .card-body {
+        padding: 50px 40px;
+    }
+    
+    .content-section {
+        padding-right: 30px;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        position: relative;
+    }
+    
+    .title-underline {
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        border-radius: 2px;
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .title-underline::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+        animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .section-description {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+        margin: 0;
+        text-align: justify;
+    }
+    
+    /* Makara Logo Styling */
+    .logo-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        min-height: 200px;
+    }
+    
+    .logo-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .makara-logo {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        z-index: 2;
+    }
+    
+    .makara-logo:hover {
+        transform: scale(1.1) rotate(5deg);
+        filter: drop-shadow(0 15px 30px rgba(0,123,255,0.3));
+    }
+    
+    .logo-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 180px;
+        height: 180px;
+        background: radial-gradient(circle, rgba(0,123,255,0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: pulse-glow 3s ease-in-out infinite;
+        z-index: 1;
+    }
+    
+    @keyframes pulse-glow {
+        0%, 100% { 
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0.5;
+        }
+        50% { 
+            transform: translate(-50%, -50%) scale(1.2);
+            opacity: 0.8;
+        }
+    }
+    
+    /* Enhanced FAQ Styling */
+    .enhanced-faq-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .faq-header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .faq-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+        transform: rotate(45deg);
+        animation: headerShine 4s ease-in-out infinite;
+    }
+    
+    @keyframes headerShine {
+        0%, 100% { transform: translateX(-100%) rotate(45deg); }
+        50% { transform: translateX(100%) rotate(45deg); }
+    }
+    
+    .faq-header-content {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .faq-icon-wrapper {
+        position: relative;
+    }
+    
+    .faq-main-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        position: relative;
+        z-index: 2;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .faq-icon-bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90px;
+        height: 90px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        animation: iconPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes iconPulse {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+    
+    .faq-title-section h2 {
+        margin: 0 0 8px 0;
+        font-size: 2.2rem;
+        font-weight: 700;
+    }
+    
+    .faq-subtitle {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 300;
+    }
+    
+    /* Enhanced FAQ Items */
+    .faq-accordion {
+        padding: 30px;
+    }
+    
+    .faq-item {
+        border: 1px solid #e9ecef;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        background: #fff;
+    }
+    
+    .faq-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: left 0.6s;
+    }
+    
+    .faq-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        border-color: #007bff;
+    }
+    
+    .faq-item:hover::before {
+        left: 100%;
+    }
+    
+    .faq-btn {
+        width: 100%;
+        background: #f8f9fa;
+        border: none;
+        padding: 25px 30px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-weight: 600;
+        color: #333;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 1.1rem;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .faq-icon-container {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+    
+    .faq-icon-container .faq-icon {
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .faq-text {
+        flex: 1;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .chevron-container {
+        width: 35px;
+        height: 35px;
+        background: rgba(0,123,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+    
+    .chevron-icon {
+        font-size: 0.9rem;
+        color: #007bff;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .faq-btn:hover {
+        background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+        color: #007bff;
+        padding-left: 35px;
+    }
+    
+    .faq-btn:hover .faq-icon-container {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+    }
+    
+    .faq-btn:hover .chevron-container {
+        background: rgba(0,123,255,0.2);
+        transform: scale(1.1);
+    }
+    
+    .faq-btn:hover .chevron-icon {
+        transform: scale(1.1);
+    }
+    
+    .faq-answer {
+        border-top: 1px solid #e9ecef;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: #fff;
+    }
+    
+    .faq-answer.show {
+        max-height: 500px;
+        border-top-color: #007bff;
+    }
+    
+    .faq-content {
+        padding: 30px;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        position: relative;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease 0.1s;
+    }
+    
+    .faq-answer.show .faq-content {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .faq-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(180deg, #007bff, #0056b3);
+        border-radius: 0 3px 3px 0;
+    }
+    
+    .faq-content p {
+        margin: 0;
+        line-height: 1.8;
+        color: #555;
+        padding-left: 20px;
+        font-size: 1rem;
+    }
+    
+    /* Enhanced icon colors */
+    .warning-icon { 
+        background: linear-gradient(135deg, #ffc107, #e0a800) !important;
+    }
+    
+    .success-icon { 
+        background: linear-gradient(135deg, #28a745, #1e7e34) !important;
+    }
+    
+    .info-icon { 
+        background: linear-gradient(135deg, #17a2b8, #117a8b) !important;
+    }
+    
+    .danger-icon { 
+        background: linear-gradient(135deg, #dc3545, #bd2130) !important;
+    }
+    
+    /* Button Section Improvements */
+    .button-section {
+        margin-bottom: 50px;
+    }
+    
+    .button-section .col-lg-4,
+    .button-section .col-md-6 {
+        margin-bottom: 30px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .enhanced-card .card-body {
+            padding: 40px 30px;
+        }
+        
+        .content-section {
+            padding-right: 0;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+        }
+        
+        .makara-logo {
+            width: 120px;
+            height: 120px;
+        }
+        
+        .logo-glow {
+            width: 150px;
+            height: 150px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .enhanced-card .card-body {
+            padding: 30px 20px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+        }
+        
+        .section-description {
+            font-size: 1rem;
+        }
+        
+        .faq-header {
+            padding: 30px 20px;
+        }
+        
+        .faq-header-content {
+            flex-direction: column;
+            text-align: center;
+            gap: 20px;
+        }
+        
+        .faq-title-section h2 {
+            font-size: 1.8rem;
+        }
+        
+        .faq-btn {
+            padding: 20px 20px;
+            font-size: 1rem;
+            gap: 15px;
+        }
+        
+        .faq-icon-container {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .faq-content {
+            padding: 25px 20px;
+        }
+        
+        .makara-logo {
+            width: 100px;
+            height: 100px;
+        }
+    }
+</style>
+{% endblock %}

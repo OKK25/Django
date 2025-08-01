@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}OKK UI - Lirik Lagu{% endblock %}
+
+{% block content %}
+<main class="content-wrapper center-screen">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card info-card">
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-music university-icon music-icon"></i>
+                        </div>
+                        <h2 class="section-title mb-4">Genderang UI</h2>
+                        
+                        <div class="lyrics text-center">
+                            <div class="mb-4">
+                                <p class="mb-2"><strong>Universitas Indonesia</strong></p>
+                                <p class="mb-2">Universitas kami</p>
+                                <p class="mb-2">Ibukota Negara</p>
+                                <p class="mb-4">Pusat ilmu budaya bangsa</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="mb-2">Kami mahasiswa</p>
+                                <p class="mb-2">Pengabdi cita</p>
+                                <p class="mb-2">Ngejar ilmu pekerti luhur</p>
+                                <p class="mb-4">Tuk nusa dan bangsa</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="mb-2">S'mangat lincah gembira</p>
+                                <p class="mb-2">Sadar bertugas mulia</p>
+                                <p class="mb-2">Berbakti dalam karya</p>
+                                <p class="mb-4"><strong>Mahasiswa</strong></p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="mb-2"><strong>Universitas Indonesia</strong></p>
+                                <p class="mb-2">Perlambang cita</p>
+                                <p class="mb-2">Berdasarkan Pancasila</p>
+                                <p class="mb-4">Dasar Negara</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="mb-2">Kobarkan semangat kita</p>
+                                <p class="mb-0"><strong>Demi Ampera</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-5">
+                            <a href="{% url 'core:about' %}" class="btn btn-primary action-btn" 
+                               style="background: linear-gradient(45deg, var(--main-color), var(--navy-hover)) !important; border: none; min-width: 150px;">
+                                <i class="fas fa-arrow-left me-2"></i> Kembali
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<style>
+    .lyrics {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--dark-gray);
+    }
+    
+    .lyrics p {
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .lyrics p:hover {
+        color: var(--main-color);
+        transform: translateX(5px);
+    }
+    
+    .lyrics strong {
+        color: var(--main-color);
+        font-weight: 700;
+    }
+</style>
+{% endblock %}

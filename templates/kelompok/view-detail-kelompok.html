@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}OKK UI - Detail Kelompok{% endblock %}
+
+{% block content %}
+<main class="content-wrapper center-screen">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8">
+                {% if details %}
+                <div class="card info-card">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-users university-icon" style="color: var(--main-color);"></i>
+                            <h2 class="section-title mt-3">Detail Kelompok</h2>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card action-card h-100">
+                                    <div class="card-body">
+                                        <h4 class="card-title">
+                                            <i class="fas fa-user-graduate me-2 chart-icon"></i>
+                                            Informasi Mahasiswa
+                                        </h4>
+                                        <hr>
+                                        <p class="mb-2"><strong>Nama:</strong> <span class="text-muted">{{ details.mahasiswa.nama }}</span></p>
+                                        <p class="mb-2"><strong>NPM:</strong> <span class="text-muted">{{ details.mahasiswa.npm }}</span></p>
+                                        <p class="mb-2"><strong>Fakultas:</strong> <span class="text-muted">{{ details.mahasiswa.fakultas }}</span></p>
+                                        <p class="mb-0"><strong>Nomor Kelompok:</strong> 
+                                            <span class="badge bg-primary fs-6" 
+                                                  style="background: linear-gradient(45deg, var(--main-color), var(--navy-hover)) !important;">{{ details.nomor_kelompok }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card action-card h-100">
+                                    <div class="card-body">
+                                        <h4 class="card-title">
+                                            <i class="fas fa-chalkboard-teacher me-2 link-icon"></i>
+                                            Informasi Mentor
+                                        </h4>
+                                        <hr>
+                                        {% if details.mentor %}
+                                        <p class="mb-0"><strong>Nama Mentor:</strong> <span class="text-muted">{{ details.mentor.nama }}</span></p>
+                                        {% else %}
+                                        <p class="mb-0 text-muted">Mentor belum ditentukan</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card action-card">
+                            <div class="card-body">
+                                <h4 class="card-title">
+                                    <i class="fas fa-users me-2 guidebook-icon"></i>
+                                    Anggota Kelompok Lainnya
+                                </h4>
+                                <hr>
+                                {% if details.anggota_kelompok %}
+                                <div class="row">
+                                    {% for anggota in details.anggota_kelompok %}
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex align-items-center p-3 rounded" 
+                                             style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-left: 4px solid var(--main-color);">
+                                            <i class="fas fa-user me-3" style="color: var(--main-color);"></i>
+                                            <div>
+                                                <div class="fw-bold">{{ anggota.nama }}</div>
+                                                <div class="text-muted small">{{ anggota.npm }}</div>
+                                                <div class="text-muted small">{{ anggota.fakultas }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted text-center">Belum ada anggota kelompok lainnya</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="{% url 'kelompok:cari_detail_kelompok_form' %}" class="btn btn-primary action-btn" 
+                               style="background: linear-gradient(45deg, var(--main-color), var(--navy-hover)) !important; border: none; min-width: 150px;">
+                                <i class="fas fa-arrow-left me-2"></i> Kembali
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card info-card">
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-exclamation-triangle fa-5x" style="color: #ffc107;"></i>
+                        </div>
+                        <div class="alert alert-warning" style="border-radius: 15px; border: none; background: linear-gradient(135deg, #fff3cd, #ffeaa7);">
+                            <h4 class="alert-heading">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Data Tidak Ditemukan
+                            </h4>
+                            <p class="mb-0">Mahasiswa dengan NPM tersebut tidak ditemukan dalam sistem.</p>
+                        </div>
+                        <a href="{% url 'kelompok:cari_detail_kelompok_form' %}" class="btn btn-primary action-btn" 
+                           style="background: linear-gradient(45deg, var(--main-color), var(--navy-hover)) !important; border: none; min-width: 150px;">
+                            <i class="fas fa-arrow-left me-2"></i> Kembali
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

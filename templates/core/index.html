@@ -1,0 +1,648 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}OKK UI - Beranda{% endblock %}
+
+{% block extra_css %}
+<link rel="preload" href="https://img.youtube.com/vi/YJFiD7PoDYs/mqdefault.jpg" as="image">
+<link rel="dns-prefetch" href="//www.youtube.com">
+<link rel="dns-prefetch" href="//img.youtube.com">
+{% endblock %}
+
+{% block content %}
+<!-- Loading Spinner -->
+<div id="loadingSpinner" class="loading-overlay">
+    <div class="simple-spinner"></div>
+    <p class="loading-text">Memuat...</p>
+</div>
+
+<div class="container">
+    <!-- Video section -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h3 class="text-center mb-4">Video OKK UI</h3>
+            <div class="card p-4">
+                <!-- Main Video -->
+                <div class="main-video-container mb-4">
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <img src="https://img.youtube.com/vi/YJFiD7PoDYs/maxresdefault.jpg" 
+                             alt="Video Thumbnail" class="placeholder-img">
+                        <div class="play-button" onclick="loadMainVideo()">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="ratio ratio-16x9" id="videoContainer" style="display: none;">
+                        <iframe 
+                            id="youtubeVideo"
+                            frameborder="0"
+                            allowfullscreen
+                            allow="autoplay">
+                        </iframe>
+                    </div>
+                    <div class="video-title mt-2">
+                        <h5 id="currentVideoTitle">Video Utama OKK UI</h5>
+                        <p id="currentVideoDesc" class="text-muted mb-0">Video pengenalan OKK UI</p>
+                    </div>
+                </div>
+                
+                <!-- Video Sidebar - Horizontal Scroll -->
+                <div class="video-sidebar-horizontal">
+                    <h5 class="mb-3">Video Lainnya</h5>
+                    <div class="video-list-horizontal" id="videoList">
+                        <!-- Videos will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Description and Timeline Side by Side -->
+    <div class="row mt-4">
+        <!-- Timeline - Left side -->
+        <div class="col-lg-6 mb-4">
+            <div class="card p-4 h-100">
+                <h3 class="text-center mb-4">Timeline OKK UI</h3>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-content">
+                            <h4>Tahap 1</h4>
+                            <p>Pembukaan OKK UI</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-content">
+                            <h4>Tahap 2</h4>
+                            <p>Pengenalan Kampus</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-content">
+                            <h4>Tahap 3</h4>
+                            <p>Kegiatan Kelompok</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-content">
+                            <h4>Tahap 4</h4>
+                            <p>Penutupan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card deskripsi dengan tombol - Right side -->
+        <div class="col-lg-6 mb-4">
+            <div class="card p-4 h-100">
+                <h3 class="text-center mb-4">Tentang OKK UI</h3>
+                <p>
+                    OKK UI atau Orientasi Kehidupan Kampus Universitas Indonesia merupakan kegiatan pengenalan dan pembinaan kehidupan kampus kepada mahasiswa baru Universitas Indonesia. OKK merupakan awal terciptanya kebersamaan antar seluruh mahasiswa untuk dapat saling mengenal dan memperkenalkan arah kontribusi yang terdapat di Universitas Indonesia.
+                </p>
+                <div class="mt-auto">
+                    <a href="{% url 'core:about' %}" class="btn btn-primary">
+                        Lihat Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal containers (will be loaded on demand) -->
+    <div id="modalContainer"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Video data
+const videoData = [
+    { id: 'YJFiD7PoDYs', title: 'Video Utama OKK UI', desc: 'Video pengenalan OKK UI' },
+    { id: 'umY8ucUsGVM', title: 'Video OKK UI 2', desc: 'Kegiatan OKK UI' },
+    { id: 'I_zAKl-s_Ys', title: 'Video OKK UI 3', desc: 'Dokumentasi OKK UI' },
+    { id: 'tVbBuDVtRts', title: 'Video OKK UI 4', desc: 'Highlight OKK UI' },
+    { id: 'YJFiD7PoDYs', title: 'Video OKK UI 5', desc: 'Behind the scenes' }
+];
+
+let currentVideoId = 'YJFiD7PoDYs';
+let videosLoaded = false;
+let modalsLoaded = false;
+
+// Fast loading management
+document.addEventListener('DOMContentLoaded', function() {
+    // Hide loading spinner quickly
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    loadingSpinner.style.opacity = '0';
+    setTimeout(() => {
+        loadingSpinner.style.display = 'none';
+    }, 200);
+
+    // Load video list immediately
+    loadVideoList();
+    
+    // Load modals after a delay
+    setTimeout(loadModals, 1000);
+    
+    // Setup scroll handlers
+    setupScrollHandlers();
+});
+
+// Load main video on demand
+function loadMainVideo() {
+    const placeholder = document.getElementById('videoPlaceholder');
+    const container = document.getElementById('videoContainer');
+    const iframe = document.getElementById('youtubeVideo');
+    
+    placeholder.style.display = 'none';
+    container.style.display = 'block';
+    iframe.src = `https://www.youtube.com/embed/${currentVideoId}?autoplay=1&rel=0&modestbranding=1`;
+}
+
+// Load video list
+function loadVideoList() {
+    const videoList = document.getElementById('videoList');
+    const fragment = document.createDocumentFragment();
+    
+    videoData.forEach((video, index) => {
+        const videoItem = document.createElement('div');
+        videoItem.className = `video-item-horizontal ${index === 0 ? 'active' : ''}`;
+        videoItem.onclick = () => changeMainVideo(video.id, video.title, video.desc, videoItem);
+        
+        videoItem.innerHTML = `
+            <div class="video-thumbnail-horizontal">
+                <img src="https://img.youtube.com/vi/${video.id}/mqdefault.jpg" 
+                     alt="${video.title}" loading="lazy">
+                <div class="play-overlay-horizontal">▶</div>
+            </div>
+            <div class="video-info-horizontal">
+                <h6>${video.title}</h6>
+                <small class="text-muted">${video.desc}</small>
+            </div>
+        `;
+        
+        fragment.appendChild(videoItem);
+    });
+    
+    videoList.appendChild(fragment);
+    videosLoaded = true;
+}
+
+// Change main video
+function changeMainVideo(videoId, title, description, clickedElement) {
+    currentVideoId = videoId;
+    
+    // Update video info
+    document.getElementById('currentVideoTitle').textContent = title;
+    document.getElementById('currentVideoDesc').textContent = description;
+    
+    // Update active state
+    document.querySelectorAll('.video-item-horizontal').forEach(item => {
+        item.classList.remove('active');
+    });
+    clickedElement.classList.add('active');
+    
+    // Update video if already loaded
+    const iframe = document.getElementById('youtubeVideo');
+    if (iframe.src) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+    } else {
+        // Update placeholder
+        const placeholderImg = document.querySelector('.placeholder-img');
+        placeholderImg.src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+    }
+}
+
+// Load modals on demand
+function loadModals() {
+    if (modalsLoaded) return;
+    
+    const modalContainer = document.getElementById('modalContainer');
+    modalContainer.innerHTML = `
+        <!-- Modal Popup 1 -->
+        <div class="modal fade" id="popup1" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: var(--main-color);">
+              <div class="modal-header border-0">
+                <h5 class="modal-title text-white w-100 text-center fs-3 fw-bold">MERCH CANTIKNYA KAKA</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body text-center py-4">
+                <a href="{% url 'merch:merch_page' %}" class="btn btn-outline-light btn-lg px-5">LIHAT MERCH</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Popup 2 -->
+        <div class="modal fade" id="popup2" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: #0c4c8a;">
+              <div class="modal-header border-0">
+                <h5 class="modal-title text-white w-100 text-center fs-3 fw-bold">DILIHAT DULU AJA KAKA</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body text-center py-4">
+                <a href="{% url 'merch:merch_page' %}" class="btn btn-outline-light btn-lg px-5">LIHAT MERCH</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Popup 3 -->
+        <div class="modal fade" id="popup3" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: #808080;">
+              <div class="modal-header border-0">
+                <h5 class="modal-title text-white w-100 text-center fs-3 fw-bold">YAKIN NIHHH??</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body text-center py-4">
+                <a href="{% url 'merch:merch_page' %}" class="btn btn-outline-light btn-lg px-5">LIHAT MERCH</a>
+              </div>
+            </div>
+          </div>
+        </div>
+    `;
+    
+    modalsLoaded = true;
+    
+    // Show popups if not shown before
+    if (!sessionStorage.getItem('popupsShown')) {
+        setTimeout(showPopups, 2000);
+    }
+}
+
+// Show popup sequence
+function showPopups() {
+    const popup1 = new bootstrap.Modal(document.getElementById('popup1'));
+    popup1.show();
+    
+    document.getElementById('popup1').addEventListener('hidden.bs.modal', function() {
+        const popup2 = new bootstrap.Modal(document.getElementById('popup2'));
+        popup2.show();
+        
+        document.getElementById('popup2').addEventListener('hidden.bs.modal', function() {
+            const popup3 = new bootstrap.Modal(document.getElementById('popup3'));
+            popup3.show();
+            
+            document.getElementById('popup3').addEventListener('hidden.bs.modal', function() {
+                sessionStorage.setItem('popupsShown', 'true');
+            });
+        });
+    });
+}
+
+// Setup scroll handlers
+function setupScrollHandlers() {
+    const videoList = document.querySelector('.video-list-horizontal');
+    if (videoList) {
+        videoList.addEventListener('wheel', function(e) {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                this.scrollLeft += e.deltaY;
+                e.preventDefault();
+            }
+        }, { passive: false });
+    }
+}
+</script>
+
+<style>
+    /* Optimized Loading Spinner */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.2s ease;
+    }
+
+    .simple-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    .loading-text {
+        margin-top: 15px;
+        color: #007bff;
+        font-weight: 500;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Video Placeholder */
+    .video-placeholder {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #000;
+    }
+
+    .placeholder-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .video-placeholder:hover .placeholder-img {
+        transform: scale(1.05);
+    }
+
+    .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #007bff;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .play-button:hover {
+        background: white;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Optimized Video Styles */
+    .main-video-container {
+        width: 100%;
+    }
+    
+    .ratio-16x9 {
+        aspect-ratio: 16/9;
+        height: 500px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .video-title {
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .video-title h5 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .video-title p {
+        color: #6c757d;
+        font-size: 14px;
+    }
+    
+    .video-sidebar-horizontal h5 {
+        color: var(--main-color, #007bff);
+        font-weight: 600;
+        border-bottom: 2px solid var(--main-color, #007bff);
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+    }
+    
+    /* Optimized horizontal scrolling */
+    .video-list-horizontal {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .video-list-horizontal::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .video-list-horizontal::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+    
+    .video-list-horizontal::-webkit-scrollbar-thumb {
+        background: var(--main-color, #007bff);
+        border-radius: 3px;
+    }
+    
+    /* Performance optimized video items */
+    .video-item-horizontal {
+        flex: 0 0 200px;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 2px solid #e9ecef;
+        background: #fff;
+        min-width: 200px;
+    }
+    
+    .video-item-horizontal:hover {
+        background: #f8f9fa;
+        border-color: var(--main-color, #007bff);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 123, 255, 0.2);
+    }
+    
+    .video-item-horizontal.active {
+        border-color: var(--main-color, #007bff);
+        background: #e3f2fd;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.25);
+        transform: translateY(-2px);
+    }
+    
+    .video-item-horizontal.active .video-info-horizontal h6 {
+        color: var(--main-color, #007bff);
+        font-weight: 700;
+    }
+    
+    .video-thumbnail-horizontal {
+        position: relative;
+        width: 100%;
+        height: 110px;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+    
+    .video-thumbnail-horizontal img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s ease;
+    }
+    
+    .video-item-horizontal:hover .video-thumbnail-horizontal img {
+        transform: scale(1.05);
+    }
+    
+    .play-overlay-horizontal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        transition: all 0.2s ease;
+    }
+    
+    .video-item-horizontal:hover .play-overlay-horizontal,
+    .video-item-horizontal.active .play-overlay-horizontal {
+        background: var(--main-color, #007bff);
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    
+    .video-info-horizontal h6 {
+        margin: 0 0 6px 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+    }
+    
+    .video-info-horizontal small {
+        font-size: 12px;
+        line-height: 1.2;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Simplified Timeline */
+    .timeline-container {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--main-color, #007bff);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .timeline-point {
+        position: absolute;
+        left: -37px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        background: var(--main-color, #007bff);
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 0 0 2px var(--main-color, #007bff);
+    }
+
+    .timeline-content h4 {
+        color: var(--main-color, #007bff);
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .timeline-content p {
+        color: #6c757d;
+        margin: 0;
+        font-size: 14px;
+    }
+    
+    /* Card styling */
+    .card {
+        border: 1px solid #dee2e6;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+    /* Responsive optimizations */
+    @media (max-width: 768px) {
+        .video-placeholder,
+        .ratio-16x9 {
+            height: 300px;
+        }
+        
+        .play-button {
+            width: 60px;
+            height: 60px;
+            font-size: 18px;
+        }
+        
+        .video-item-horizontal {
+            flex: 0 0 160px;
+            min-width: 160px;
+            padding: 10px;
+        }
+        
+        .video-thumbnail-horizontal {
+            height: 90px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .video-placeholder,
+        .ratio-16x9 {
+            height: 250px;
+        }
+        
+        .video-item-horizontal {
+            flex: 0 0 140px;
+            min-width: 140px;
+            padding: 8px;
+        }
+        
+        .video-thumbnail-horizontal {
+            height: 80px;
+        }
+    }
+</style>
+{% endblock %}

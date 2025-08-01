@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if jenis %}
+        Helpdesk {{ jenis|title }} - OKK25
+    {% else %}
+        Helpdesk - OKK25
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<main class="content-wrapper">
+    <div class="container py-5">
+        <div class="card info-card">
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="fas fa-headset university-icon" style="color: var(--main-color);"></i>
+                </div>
+                <h1 class="section-title mb-3">Butuh Bantuan? Hubungi Kami</h1>
+                <p class="section-description mb-5">Akan Kami Respon Satu per Satu dari Yang Pertama</p>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        <div class="d-flex flex-column flex-md-row gap-4 justify-content-center">
+                            <a href="{% url 'core:helpdesk_ganjil' %}" class="btn action-btn" 
+                               style="background: linear-gradient(45deg, #0c4c8a, #004080) !important; color: white; min-width: 200px; border: none;">
+                                <i class="fas fa-users me-2"></i> NPM GANJIL
+                            </a>
+                            <a href="{% url 'core:helpdesk_genap' %}" class="btn action-btn" 
+                               style="background: linear-gradient(45deg, #808080, #666666) !important; color: white; min-width: 200px; border: none;">
+                                <i class="fas fa-users me-2"></i> NPM GENAP
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5">
+                    <div class="alert alert-info" style="border-radius: 15px; border: none; background: linear-gradient(135deg, #e3f2fd, #bbdefb);">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Pilih sesuai dengan digit terakhir NPM Anda untuk mempermudah proses bantuan
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info kontak tambahan -->
+        <div class="row mt-5 g-4">
+            <div class="col-md-4">
+                <div class="card action-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-clock fa-3x mb-3 chart-icon"></i>
+                        <h5 class="card-title">Jam Layanan</h5>
+                        <p class="card-text">Senin - Jumat<br>08.00 - 16.00 WIB</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card action-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-phone-alt fa-3x mb-3 link-icon"></i>
+                        <h5 class="card-title">Hotline</h5>
+                        <p class="card-text">+62 812 3456 7890<br>+62 21 7867 530</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card action-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-envelope fa-3x mb-3 guidebook-icon"></i>
+                        <h5 class="card-title">Email</h5>
+                        <p class="card-text">helpdesk@okk.ui.ac.id<br>support@okk.ui.ac.id</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
